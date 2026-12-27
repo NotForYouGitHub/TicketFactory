@@ -1,0 +1,11 @@
+# Private: the database holds accounts and tickets, the key signs logins
+*.sqlite3*
+secret_key.txt
+.env
+
+# Rebuilt by start.py
+.venv/
+node_modules/
+frontend/public/js/
+__pycache__/
+.rederive/

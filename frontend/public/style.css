@@ -1,0 +1,116 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url("fonts/barlow-latin-400-normal.woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; src: url("fonts/barlow-latin-600-normal.woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("fonts/barlow-condensed-latin-600-normal.woff2"); }
+
+/* Machine-enamel green for the room, white job tags, orange only for what needs you. */
+:root {
+  --floor: #b9cfc4;
+  --panel: #a6c0b3;
+  --ink: #17332d;
+  --quiet: #3b574f;
+  --tag: #fdfefc;
+  --line: #7f9f91;
+  --alert: #ff6b1a;
+  --error: #9c1c0c;
+  --notch: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--floor);
+  color: var(--ink);
+  font: 400 1rem/1.5 Barlow, sans-serif;
+}
+
+h1, h2, h3 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 600; line-height: 1.1; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 2.25rem; overflow-wrap: anywhere; }
+h3 { font-size: 1.25rem; }
+
+/* Controls */
+button, input, select, textarea { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+button, input, select, textarea {
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: var(--tag);
+}
+button { background: transparent; font-weight: 600; }
+button:hover { background: var(--tag); }
+button.primary { background: var(--ink); color: var(--tag); }
+button.primary:hover { background: #28544a; }
+button.link { padding: 0.25rem 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+label { display: grid; gap: 0.3rem; }
+label > span { font-weight: 600; }
+label > small { color: var(--quiet); font-size: 0.875rem; }
+textarea { resize: vertical; }
+form { display: grid; gap: 1.1rem; }
+.actions { display: flex; justify-content: flex-end; gap: 0.6rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; }
+
+.errors { color: var(--error); font-weight: 600; }
+.errors:empty { display: none; }
+.errors p { margin: 0; }
+.errors p::first-letter { text-transform: uppercase; }
+.banner { margin: 0; padding: 0.8rem 1.5rem; background: var(--tag); }
+.loading { padding: 2rem; }
+
+/* A job tag: corners cut off the top, with a hole to hang it by */
+.tag {
+  background: radial-gradient(circle at 50% 15px, var(--hole, var(--floor)) 5px, var(--tag) 5.5px);
+  clip-path: polygon(var(--notch) 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%, 0 var(--notch));
+}
+
+/* Log in */
+.gate { display: grid; gap: 1.5rem; width: min(25rem, 100% - 2rem); margin: 0 auto; padding-top: 14vh; }
+.gate h1 { font-size: 3.25rem; }
+.gate .tag { --notch: 26px; display: grid; gap: 1.25rem; padding: 2.5rem 1.75rem 1.5rem; }
+.gate h2 { font-size: 1.6rem; }
+.gate .primary { width: 100%; }
+.gate .link { justify-self: start; }
+
+/* Board */
+header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+.picker { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.picker select { max-width: 16rem; }
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-left: auto; overflow-wrap: anywhere; }
+
+main:not(.gate) { padding: 1.75rem 1.5rem 3rem; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.welcome { display: grid; justify-items: start; gap: 1rem; max-width: 34rem; }
+.welcome p { margin: 0; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; align-items: start; }
+.column { --hole: var(--panel); display: grid; gap: 0.7rem; padding: 0.9rem; border-radius: 4px; background: var(--panel); }
+.column h3 { display: flex; justify-content: space-between; }
+.yours { --hole: var(--alert); background: var(--alert); }
+.empty { margin: 0; color: var(--quiet); }
+
+.card {
+  display: grid; gap: 0.35rem; width: 100%; padding: 1.7rem 1rem 0.9rem;
+  border: 0; border-radius: 0; text-align: left; font-weight: 400;
+}
+.card:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.card:focus-visible { outline-offset: -4px; }
+.card strong { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.meta, .status { font-size: 0.875rem; color: var(--quiet); }
+
+/* Pop-ups */
+dialog {
+  width: min(38rem, 100% - 2rem); padding: 1.75rem;
+  border: 0; border-radius: 4px; background: var(--tag); color: var(--ink);
+}
+dialog::backdrop { background: rgb(23 51 45 / 0.6); }
+dialog h2 { margin-bottom: 1.25rem; font-size: 1.75rem; }
