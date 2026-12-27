@@ -6,13 +6,13 @@ A management tool for software development. Tickets go in, their context is expa
 
 ## Start it
 
-You need [Python 3.12 or newer](https://www.python.org/downloads/) and [Node.js](https://nodejs.org/en/download). Then, in this folder:
+You need [Python 3.12 or newer](https://www.python.org/downloads/) and [Node.js 22 or newer](https://nodejs.org/en/download). Then, in this folder:
 
 ```
 python start.py
 ```
 
-Open http://localhost:8000 and create an account. The first start downloads Django and TypeScript, so it needs the internet. Press Ctrl+C to stop.
+Open http://localhost:8001 and create an account. The first start downloads Django and TypeScript, so it needs the internet. Press Ctrl+C to stop. If another program already uses port 8001, change `PORT` in `start.py`.
 
 | To do this | Run |
 |---|---|

@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 VENV = ROOT / ".venv"
+PORT = "8001"
 PYTHON = VENV / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 
@@ -17,11 +18,15 @@ def run(*command, folder="backend"):
 
 
 def main():
-    npm = shutil.which("npm")
+    node, npm = shutil.which("node"), shutil.which("npm")
     if sys.version_info < (3, 12):
         sys.exit("TicketFactory needs Python 3.12 or newer: https://www.python.org/downloads/")
-    if npm is None:
+    if node is None or npm is None:
         sys.exit("TicketFactory needs Node.js: https://nodejs.org/en/download")
+    version = subprocess.run([node, "--version"], capture_output=True, text=True, check=True)
+    if int(version.stdout.strip().lstrip("v").split(".")[0]) < 22:
+        sys.exit(f"TicketFactory needs Node.js 22 or newer, and this is {version.stdout.strip()}: "
+                 "https://nodejs.org/en/download")
 
     if not PYTHON.exists():
         venv.create(VENV, with_pip=True)
@@ -35,8 +40,8 @@ def main():
         run(PYTHON, "manage.py", "test")
         return
     run(PYTHON, "manage.py", "migrate", "--verbosity", "0")
-    print("\nOpen http://localhost:8000 in your browser. Press Ctrl+C here to stop.\n", flush=True)
-    run(PYTHON, "manage.py", "runserver", "localhost:8000")
+    print(f"\nOpen http://localhost:{PORT} in your browser. Press Ctrl+C here to stop.\n", flush=True)
+    run(PYTHON, "manage.py", "runserver", f"localhost:{PORT}")
 
 
 if __name__ == "__main__":
